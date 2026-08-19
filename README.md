@@ -51,4 +51,11 @@
 - Selenium WebDriver
 - Firefox
 - Page Object Model
-- pytest parametrization
+- pytest parametrization# Sprint_6
+
+## Allure Report
+
+Для запуска тестов с сохранением результатов Allure:
+
+```bash
+pytest -v --alluredir=allure-results# Allure Report
