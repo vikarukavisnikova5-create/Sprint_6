@@ -1,12 +1,11 @@
 # Проверка обоих кнопок Заказать без самого заказа
-
+import allure
 from pages.main_page import MainPage
 from url import MAIN_URL, ORDER_URL
 
 class TestOrder:
 
-# Кнока "Заказать" в шапке сайта
-
+    @allure.title("Проверка кнопки «Заказать» в шапке сайта")
     def test_order_button_top(self, driver):
 
         main_page = MainPage(driver)
@@ -16,8 +15,7 @@ class TestOrder:
 
         assert driver.current_url == ORDER_URL
 
-# Кнопка "Заказать" внизу страницы
-
+    @allure.title("Проверка кнопки «Заказать» внизу страницы")
     def test_order_button_bottom(self, driver):
      main_page = MainPage(driver)
 

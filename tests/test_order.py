@@ -1,4 +1,5 @@
 import pytest
+import allure
 
 from pages.main_page import MainPage
 from url import MAIN_URL
@@ -6,6 +7,7 @@ from data import ORDER_DATA
 
 class TestOrder:
 
+    @allure.title("Проверка полного позитивного сценария оформления заказа")
     @pytest.mark.parametrize("order_data", ORDER_DATA)
     def test_fill_order_form(self, driver, order_data):
         main_page = MainPage(driver)
