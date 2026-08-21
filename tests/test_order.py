@@ -12,7 +12,7 @@ class TestOrder:
     def test_fill_order_form(self, driver, order_data):
         main_page = MainPage(driver)
 
-        driver.get(f"{MAIN_URL}order")
+        main_page.open(f"{MAIN_URL}order")
 
         main_page.fill_order_form(
             order_data["name"],
@@ -24,24 +24,16 @@ class TestOrder:
 
         main_page.click_order_next()
 
-        main_page.select_order_date("26")
+        main_page.select_order_date(order_data["date"])
 
-        main_page.select_order_date(
-        order_data["date"]
-        )
-
-        main_page.select_rental_period(
-        order_data["rental_period"]
-        )
+        main_page.select_rental_period(order_data["rental_period"])
 
         if order_data["color"] == "black":
-         main_page.select_black_scooter()
+            main_page.select_black_scooter()
         else:
-         main_page.select_grey_scooter()
+            main_page.select_grey_scooter()
 
-        main_page.fill_order_comment(
-        order_data["comment"]
-        )
+        main_page.fill_order_comment(order_data["comment"])
 
         main_page.click_order_button()
 
@@ -50,3 +42,6 @@ class TestOrder:
         main_page.click_confirm_order()
 
         assert main_page.is_order_success_visible()
+
+
+
