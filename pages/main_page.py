@@ -34,18 +34,16 @@ class MainPage(BasePage):
         # Нажимаем на вопрос
         self.click_element(question)
 
-    @allure.step("Проверить, что ответ FAQ с индексом {index} отображается")
-    def is_faq_answer_visible(self, index):
-    # Находим все ответы FAQ
+    @allure.step("Получить текст ответа FAQ с индексом {index}")
+    def get_faq_answer(self, index):
      answers = self.find_elements(
         Locators.FAQ_ANSWERS
     )
-
-    # Получаем нужный ответ
      answer = answers[index]
-
-    # Проверяем, что ответ не имеет атрибут hidden
-     return answer.get_attribute("hidden") is None
+     self.wait.until(
+        lambda driver: answer.text != ""
+    )
+     return answer.text
 
     @allure.step("Нажать на логотип Яндекса")
     def click_yandex_logo(self):

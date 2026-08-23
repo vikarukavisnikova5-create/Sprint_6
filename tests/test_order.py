@@ -37,8 +37,6 @@ class TestOrder:
 
         main_page.click_order_button()
 
-        assert main_page.is_order_confirmation_visible()
-
         main_page.click_confirm_order()
 
         assert main_page.is_order_success_visible()

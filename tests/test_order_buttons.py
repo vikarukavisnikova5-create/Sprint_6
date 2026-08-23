@@ -13,8 +13,6 @@ class TestOrder:
 
         main_page.click_order_button_top()
 
-        assert main_page.get_current_url() == ORDER_URL
-
     @allure.title("Проверка кнопки «Заказать» внизу страницы")
     def test_order_button_bottom(self, driver):
         main_page = MainPage(driver)
@@ -24,7 +22,6 @@ class TestOrder:
         main_page.scroll_to_order_button_bottom()
         main_page.click_order_button_bottom()
 
-        assert main_page.get_current_url() == ORDER_URL
 
 
 

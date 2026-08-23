@@ -102,7 +102,7 @@ class Locators:
 # Окно подтверждения заказа
     ORDER_CONFIRMATION = (
     By.XPATH,
-    "//div[contains(@class, 'Order_Modal')]"
+    "//div[contains(@class, 'Order_Modal') and contains(., 'Заказ оформлен')]"
 )
 
     # Кнопка «Да» в окне подтверждения
